@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FULL BODY GROWTH PROTOCOL</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ed;
+    --surface: #eceae4;
+    --card: #ffffff;
+    --border: #d8d4cc;
+    --text: #1a1916;
+    --muted: #8a8680;
+    --accent: #e63000;
+    --accent2: #1a1916;
+    --gold: #c8a84b;
+    --green: #2d6a4f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--text);
+    color: var(--bg);
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: 'PPL×2';
+    position: absolute;
+    right: -10px;
+    bottom: -30px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .header-tag {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--accent);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(52px, 10vw, 110px);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    color: var(--bg);
+  }
+
+  h1 em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .header-sub {
+    margin-top: 20px;
+    font-size: 10px;
+    color: rgba(245,242,237,0.4);
+    letter-spacing: 0.15em;
+    line-height: 2;
+    max-width: 480px;
+  }
+
+  /* PRIORITY STRIP */
+  .priority-strip {
+    display: flex;
+    background: var(--accent);
+    overflow-x: auto;
+  }
+
+  .priority-item {
+    flex: 1;
+    min-width: 110px;
+    padding: 14px 18px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    text-align: center;
+  }
+
+  .priority-item:last-child { border-right: none; }
+
+  .pri-rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+  }
+
+  .pri-label {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* WEEKLY GRID */
+  main { padding: 32px 40px 80px; }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+
+  .wday {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 14px 10px;
+    text-align: center;
+    position: relative;
+  }
+
+  .wday.push { border-top: 3px solid var(--accent); }
+  .wday.pull { border-top: 3px solid var(--accent2); }
+  .wday.legs { border-top: 3px solid var(--green); }
+  .wday.rest { border-top: 3px solid var(--border); opacity: 0.5; }
+
+  .wday-name {
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .wday-type {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.1;
+  }
+
+  .wday.push .wday-type { color: var(--accent); }
+  .wday.pull .wday-type { color: var(--accent2); }
+  .wday.legs .wday-type { color: var(--green); }
+
+  .wday-focus {
+    font-size: 8px;
+    color: var(--muted);
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+
+  /* VOLUME BADGES */
+  .vol-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    margin-bottom: 32px;
+  }
+
+  .vol-badge {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .vol-muscle {
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .vol-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .vol-unit {
+    font-size: 9px;
+    color: var(--muted);
+  }
+
+  .vol-badge.priority .vol-num { color: var(--accent); }
+
+  /* WORKOUT BLOCKS */
+  .day-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    margin-bottom: 6px;
+    display: none;
+  }
+
+  .day-block.active { display: block; }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .day-header.push-h { background: var(--accent); }
+  .day-header.pull-h { background: var(--accent2); }
+  .day-header.legs-h { background: var(--green); }
+
+  .day-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+    opacity: 0.3;
+  }
+
+  .day-info {}
+
+  .day-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .day-meta {
+    font-size: 9px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.15em;
+    margin-top: 4px;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  thead tr {
+    background: var(--surface);
+  }
+
+  th {
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    padding: 10px 20px;
+    text-align: left;
+    font-weight: 400;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface); }
+
+  td {
+    padding: 12px 20px;
+    font-size: 11px;
+    vertical-align: middle;
+  }
+
+  .ex-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.1;
+  }
+
+  .ex-muscle {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  .ex-muscle.priority { color: var(--accent); }
+
+  .sets-n {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .reps-n {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .badge.p { border-color: var(--accent); color: var(--accent); }
+  .badge.pw { border-color: var(--green); color: var(--green); }
+
+  .rest-t { font-size: 10px; color: var(--muted); }
+  .note-t { font-size: 9px; color: var(--muted); line-height: 1.7; max-width: 160px; }
+
+  /* TABS */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 0;
+    margin-top: 24px;
+  }
+
+  .tab {
+    padding: 10px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+
+  .tab:hover { border-color: var(--text); color: var(--text); }
+  .tab.active-push { background: var(--accent); border-color: var(--accent); color: white; }
+  .tab.active-pull { background: var(--accent2); border-color: var(--accent2); color: white; }
+  .tab.active-legs { background: var(--green); border-color: var(--green); color: white; }
+
+  /* PROGRESSION */
+  .prog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+
+  .prog-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prog-card::after {
+    content: attr(data-wk);
+    position: absolute;
+    right: 8px;
+    top: 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 80px;
+    font-weight: 900;
+    color: var(--text);
+    opacity: 0.04;
+    line-height: 1;
+  }
+
+  .prog-phase {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .prog-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+
+  .prog-desc {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .prog-desc strong { color: var(--text); }
+
+  /* CALF SPECIAL */
+  .calf-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green);
+    padding: 20px 24px;
+    margin-bottom: 6px;
+  }
+
+  .calf-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  .calf-text {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .calf-text strong { color: var(--text); }
+
+  @media (max-width: 720px) {
+    header { padding: 32px 20px; }
+    main { padding: 20px 16px 60px; }
+    .week-grid { grid-template-columns: repeat(4, 1fr); }
+    .vol-row { grid-template-columns: repeat(3, 1fr); }
+    .prog-grid { grid-template-columns: 1fr; }
+    thead { display: none; }
+    td { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; }
+    td::before { content: attr(data-l); font-size: 8px; letter-spacing: 0.2em; color: var(--muted); flex-shrink: 0; margin-right: 12px; }
+    .note-t { max-width: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">// FULL BODY MAXIMUM GROWTH — PPL×2 / 6 DAYS</div>
+  <h1>BODY<br><em>REFORGE</em><br>PROTOCOL</h1>
+  <p class="header-sub">Push · Pull · Legs × 2 weekly. Arms embedded. Calf priority for MTSS recovery. Lateral delt and chest emphasis. Power + hypertrophy legs.</p>
+</header>
+
+<!-- PRIORITY STRIP -->
+<div class="priority-strip">
+  <div class="priority-item"><div class="pri-rank">#1</div><div class="pri-label">Arms</div></div>
+  <div class="priority-item"><div class="pri-rank">#2</div><div class="pri-label">Calves / MTSS</div></div>
+  <div class="priority-item"><div class="pri-rank">#3</div><div class="pri-label">Legs Power</div></div>
+  <div class="priority-item"><div class="pri-rank">#4</div><div class="pri-label">Lat Delts</div></div>
+  <div class="priority-item"><div class="pri-rank">#5</div><div class="pri-label">Chest</div></div>
+  <div class="priority-item"><div class="pri-rank">MNT</div><div class="pri-label">Back</div></div>
+</div>
+
+<main>
+
+  <!-- WEEKLY STRUCTURE -->
+  <div class="section-label">// Weekly Structure</div>
+  <div class="week-grid">
+    <div class="wday push">
+      <div class="wday-name">MON</div>
+      <div class="wday-type">PUSH A</div>
+      <div class="wday-focus">Chest heavy<br>Tris + Delts</div>
+    </div>
+    <div class="wday pull">
+      <div class="wday-name">TUE</div>
+      <div class="wday-type">PULL A</div>
+      <div class="wday-focus">Back heavy<br>Bis + Rear D</div>
+    </div>
+    <div class="wday legs">
+      <div class="wday-name">WED</div>
+      <div class="wday-type">LEGS A</div>
+      <div class="wday-focus">Power focus<br>Calf priority</div>
+    </div>
+    <div class="wday push">
+      <div class="wday-name">THU</div>
+      <div class="wday-type">PUSH B</div>
+      <div class="wday-focus">Delt heavy<br>Chest vol</div>
+    </div>
+    <div class="wday pull">
+      <div class="wday-name">FRI</div>
+      <div class="wday-type">PULL B</div>
+      <div class="wday-focus">Arms focus<br>Back vol</div>
+    </div>
+    <div class="wday legs">
+      <div class="wday-name">SAT</div>
+      <div class="wday-type">LEGS B</div>
+      <div class="wday-focus">Hypertrophy<br>Calf vol</div>
+    </div>
+    <div class="wday rest">
+      <div class="wday-name">SUN</div>
+      <div class="wday-type">REST</div>
+      <div class="wday-focus">Full recovery</div>
+    </div>
+  </div>
+
+  <!-- WEEKLY VOLUME -->
+  <div class="section-label">// Weekly Sets per Muscle</div>
+  <div class="vol-row">
+    <div class="vol-badge priority">
+      <div class="vol-muscle">Triceps</div>
+      <div class="vol-num">16</div>
+      <div class="vol-unit">sets/wk</div>
+    </div>
+    <div class="vol-badge priority">
+      <div class="vol-muscle">Biceps</div>
+      <div class="vol-num">15</div>
+      <div class="vol-unit">sets/wk</div>
+    </div>
+    <div class="vol-badge priority">
+      <div class="vol-muscle">Calves</div>
+      <div class="vol-num">16</div>
+      <div class="vol-unit">sets/wk</div>
+    </div>
+    <div class="vol-badge priority">
+      <div class="vol-muscle">Lat Delt</div>
+      <div class="vol-num">18</div>
+      <div class="vol-unit">sets/wk</div>
+    </div>
+    <div class="vol-badge">
+      <div class="vol-muscle">Chest</div>
+      <div class="vol-num">14</div>
+      <div class="vol-unit">sets/wk</div>
+    </div>
+    <div class="vol-badge">
+      <div class="vol-muscle">Quads</div>
+      <div class="vol-num">14</div>
+      <div class="vol-unit">sets/wk</div>
+    </div>
+  </div>
+
+  <!-- CALF / MTSS BOX -->
+  <div class="calf-box">
+    <div class="calf-title">// CALF PROTOCOL — MTSS RECOVERY PRIORITY</div>
+    <div class="calf-text">
+      <strong>Why calves for MTSS:</strong> Medial tibial stress syndrome is driven by calf fatigue transferring load to the tibial periosteum. Strengthening the soleus (slow-twitch dominant) and gastrocnemius absorbs this load.<br><br>
+      <strong>Method:</strong> Every leg day starts with calves before anything else. <strong>Seated calf raises</strong> (soleus — MTSS-critical, bent knee) + <strong>Standing calf raises</strong> (gastrocnemius). Full range — deep stretch at bottom, hard pause at top. <strong>3–5 sec negatives.</strong> Progression every session. Aim for 16+ sets/week total.
+    </div>
+  </div>
+
+  <!-- WORKOUT TABS -->
+  <div class="section-label">// Workout Detail</div>
+  <div class="tab-bar">
+    <button class="tab active-push" onclick="showDay('mon')">MON — Push A</button>
+    <button class="tab" onclick="showDay('tue')">TUE — Pull A</button>
+    <button class="tab" onclick="showDay('wed')">WED — Legs A</button>
+    <button class="tab" onclick="showDay('thu')">THU — Push B</button>
+    <button class="tab" onclick="showDay('fri')">FRI — Pull B</button>
+    <button class="tab" onclick="showDay('sat')">SAT — Legs B</button>
+  </div>
+
+  <!-- MON — PUSH A -->
+  <div id="mon" class="day-block active">
+    <div class="day-header push-h">
+      <div class="day-num">1</div>
+      <div class="day-info">
+        <div class="day-title">PUSH A — CHEST HEAVY + DELTS + TRICEPS</div>
+        <div class="day-meta">CHEST PRIORITY · ~75 MIN · 7 EXERCISES</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Type</th><th>Rest</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Incline Barbell Press</div><div class="ex-muscle priority">UPPER CHEST / ANTERIOR DELT</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">4–6</div></td>
+          <td data-l="Type"><span class="badge pw">Power</span></td>
+          <td data-l="Rest"><div class="rest-t">3 min</div></td>
+          <td data-l="Notes"><div class="note-t">Heavy. 3 sec eccentric. Work up to top set.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Flat Dumbbell Press</div><div class="ex-muscle">CHEST — STRETCH</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">10–12</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">2 min</div></td>
+          <td data-l="Notes"><div class="note-t">Deep stretch, 0–1 RIR</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Cable Lateral Raise</div><div class="ex-muscle priority">LATERAL DELT — PRIORITY</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">15–20</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">75 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Unilateral. Lean slight forward. Thumb down.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Cable Overhead Tricep Ext.</div><div class="ex-muscle priority">TRICEP LONG HEAD — STRETCH</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">10–15</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">90 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Elbows high, full stretch top</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Skull Crushers (EZ Bar)</div><div class="ex-muscle priority">TRICEP LONG + MEDIAL</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">8–12</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">90 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Full extension, 0–1 RIR</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Cable Crossover / Pec Fly</div><div class="ex-muscle">CHEST — CONTRACTION</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">12–15</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">75 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Hands cross at bottom, squeeze hard</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">DB Lateral Raise (Drop Set)</div><div class="ex-muscle priority">LATERAL DELT</div></td>
+          <td data-l="Sets"><div class="sets-n">2</div></td>
+          <td data-l="Reps"><div class="reps-n">15+15</div></td>
+          <td data-l="Type"><span class="badge p">Drop</span></td>
+          <td data-l="Rest"><div class="rest-t">60 sec</div></td>
+          <td data-l="Notes"><div class="note-t">15 reps → drop 30% → 15 more. No rest.</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TUE — PULL A -->
+  <div id="tue" class="day-block">
+    <div class="day-header pull-h">
+      <div class="day-num">2</div>
+      <div class="day-info">
+        <div class="day-title">PULL A — BACK HEAVY + BICEPS + REAR DELT</div>
+        <div class="day-meta">BACK STRENGTH · ~75 MIN · 7 EXERCISES</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Type</th><th>Rest</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Weighted Pull-Ups</div><div class="ex-muscle">LATS / BACK WIDTH</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">4–6</div></td>
+          <td data-l="Type"><span class="badge pw">Power</span></td>
+          <td data-l="Rest"><div class="rest-t">3 min</div></td>
+          <td data-l="Notes"><div class="note-t">Add weight. Full hang each rep.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Barbell Row (Supinated)</div><div class="ex-muscle">MID BACK / BICEP</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">6–8</div></td>
+          <td data-l="Type"><span class="badge pw">Power</span></td>
+          <td data-l="Rest"><div class="rest-t">2–3 min</div></td>
+          <td data-l="Notes"><div class="note-t">Underhand grip = more bicep. Chest to bar.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Incline Dumbbell Curl</div><div class="ex-muscle priority">BICEP LONG HEAD — STRETCH</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">10–15</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">90 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Arm behind torso. Full supinate top.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Face Pulls (Rope)</div><div class="ex-muscle priority">REAR DELT / ROTATOR CUFF</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">15–20</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">60 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Elbows high, pull to face. Rear delt priority.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Barbell Curl</div><div class="ex-muscle priority">BICEP PEAK</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">8–10</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">90 sec</div></td>
+          <td data-l="Notes"><div class="note-t">No swing. Squeeze at top. 0–1 RIR.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Seated Cable Row</div><div class="ex-muscle">MID BACK / RHOMBOIDS</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">10–12</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">2 min</div></td>
+          <td data-l="Notes"><div class="note-t">Pause 1 sec at contraction</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Rear Delt DB Fly (Prone)</div><div class="ex-muscle priority">REAR DELT</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">15–20</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">60 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Chest on bench, arms wide, squeeze back</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WED — LEGS A -->
+  <div id="wed" class="day-block">
+    <div class="day-header legs-h">
+      <div class="day-num">3</div>
+      <div class="day-info">
+        <div class="day-title">LEGS A — POWER + CALF PRIORITY</div>
+        <div class="day-meta">SQUAT STRENGTH · CALF FIRST · ~80 MIN</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Type</th><th>Rest</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Seated Calf Raise</div><div class="ex-muscle priority">SOLEUS — MTSS CRITICAL</div></td>
+          <td data-l="Sets"><div class="sets-n">5</div></td>
+          <td data-l="Reps"><div class="reps-n">12–20</div></td>
+          <td data-l="Type"><span class="badge pw">Priority</span></td>
+          <td data-l="Rest"><div class="rest-t">90 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Full stretch. 4 sec negative. Hard pause top. Bent knee = soleus isolation.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Standing Calf Raise</div><div class="ex-muscle priority">GASTROCNEMIUS</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">10–15</div></td>
+          <td data-l="Type"><span class="badge pw">Priority</span></td>
+          <td data-l="Rest"><div class="rest-t">90 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Straight leg. Deep stretch. Max weight.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Back Squat</div><div class="ex-muscle">QUADS / GLUTES — POWER</div></td>
+          <td data-l="Sets"><div class="sets-n">5</div></td>
+          <td data-l="Reps"><div class="reps-n">3–5</div></td>
+          <td data-l="Type"><span class="badge pw">Power</span></td>
+          <td data-l="Rest"><div class="rest-t">3–4 min</div></td>
+          <td data-l="Notes"><div class="note-t">Work to heavy top set. 2 back-offs at 80%. ATG depth if possible.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Romanian Deadlift</div><div class="ex-muscle">HAMSTRINGS — STRETCH</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">8–10</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">2 min</div></td>
+          <td data-l="Notes"><div class="note-t">Hinge deep, feel hamstring stretch. Slow eccentric.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Leg Press</div><div class="ex-muscle">QUADS / GLUTES</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">10–15</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">2 min</div></td>
+          <td data-l="Notes"><div class="note-t">Full ROM. Low foot placement = more quad.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Walking Lunges</div><div class="ex-muscle">QUADS / GLUTES / BALANCE</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">12/leg</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">90 sec</div></td>
+          <td data-l="Notes"><div class="note-t">DB in hands. Long stride, knee grazes floor.</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- THU — PUSH B -->
+  <div id="thu" class="day-block">
+    <div class="day-header push-h">
+      <div class="day-num">4</div>
+      <div class="day-info">
+        <div class="day-title">PUSH B — DELT HEAVY + CHEST VOLUME</div>
+        <div class="day-meta">SHOULDER PRIORITY · ~70 MIN · 7 EXERCISES</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Type</th><th>Rest</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">DB Shoulder Press</div><div class="ex-muscle priority">DELTOIDS — OVERHEAD STRENGTH</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">6–8</div></td>
+          <td data-l="Type"><span class="badge pw">Power</span></td>
+          <td data-l="Rest"><div class="rest-t">2–3 min</div></td>
+          <td data-l="Notes"><div class="note-t">Heavy. Full press. Don't flare elbows forward.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Cable Lateral Raise (Unilateral)</div><div class="ex-muscle priority">LATERAL DELT</div></td>
+          <td data-l="Sets"><div class="sets-n">5</div></td>
+          <td data-l="Reps"><div class="reps-n">15–20</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">60 sec</div></td>
+          <td data-l="Notes"><div class="note-t">This is your width builder. 0 RIR. Every set.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Incline DB Press</div><div class="ex-muscle">UPPER CHEST</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">10–12</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">2 min</div></td>
+          <td data-l="Notes"><div class="note-t">Full stretch, 0–1 RIR</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Dips (Weighted)</div><div class="ex-muscle priority">TRICEP + LOWER CHEST</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">8–12</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">2 min</div></td>
+          <td data-l="Notes"><div class="note-t">Upright torso = more tri. Add weight.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">DB Lateral Raise (Seated)</div><div class="ex-muscle priority">LATERAL DELT — VOLUME</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">15–20</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">60 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Seated removes cheating. Slow negative.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Overhead DB Tricep Ext. (1-arm)</div><div class="ex-muscle priority">TRICEP LONG HEAD</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">12–15</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">75 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Max long head stretch</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Cable Pec Fly (High → Low)</div><div class="ex-muscle">LOWER CHEST</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">12–15</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">75 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Targets lower chest you're missing</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FRI — PULL B (Arms Specialization) -->
+  <div id="fri" class="day-block">
+    <div class="day-header pull-h">
+      <div class="day-num">5</div>
+      <div class="day-info">
+        <div class="day-title">PULL B — ARMS SPECIALIZATION + BACK VOL</div>
+        <div class="day-meta">BICEP + TRICEP FOCUS · REAR DELT · ~70 MIN</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Type</th><th>Rest</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Close-Grip Bench Press</div><div class="ex-muscle priority">TRICEP — HEAVY</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">6–8</div></td>
+          <td data-l="Type"><span class="badge pw">Power</span></td>
+          <td data-l="Rest"><div class="rest-t">2–3 min</div></td>
+          <td data-l="Notes"><div class="note-t">Elbows in tight. Full extension.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Lat Pulldown (Wide Grip)</div><div class="ex-muscle">LATS — BACK VOLUME</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">10–12</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">2 min</div></td>
+          <td data-l="Notes"><div class="note-t">Full stretch at top. Lean back slightly.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Hammer Curl</div><div class="ex-muscle priority">BRACHIALIS / WIDTH</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">10–12</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">90 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Adds arm thickness and width under peak</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Tricep Rope Pushdown</div><div class="ex-muscle priority">TRICEP LATERAL HEAD</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">12–15</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">75 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Spread rope at bottom, hard flex. 0 RIR.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Cable Curl (Low Pulley)</div><div class="ex-muscle priority">BICEP PEAK CONTRACTION</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">12–15</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">75 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Constant tension. Supinate fully at top.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Face Pulls</div><div class="ex-muscle priority">REAR DELT</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">15–20</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">60 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Elbows above shoulder, external rotation</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Concentration Curl</div><div class="ex-muscle priority">BICEP PEAK</div></td>
+          <td data-l="Sets"><div class="sets-n">2</div></td>
+          <td data-l="Reps"><div class="reps-n">12–15</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">60 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Slow negative. Hold peak 1 sec.</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SAT — LEGS B -->
+  <div id="sat" class="day-block">
+    <div class="day-header legs-h">
+      <div class="day-num">6</div>
+      <div class="day-info">
+        <div class="day-title">LEGS B — HYPERTROPHY + CALF VOLUME</div>
+        <div class="day-meta">QUAD / HAM / CALF VOL · ~75 MIN</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Type</th><th>Rest</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Seated Calf Raise</div><div class="ex-muscle priority">SOLEUS — MTSS</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">15–20</div></td>
+          <td data-l="Type"><span class="badge pw">Priority</span></td>
+          <td data-l="Rest"><div class="rest-t">90 sec</div></td>
+          <td data-l="Notes"><div class="note-t">4 sec neg. Deep stretch. Pause top.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Standing Calf Raise</div><div class="ex-muscle priority">GASTROCNEMIUS</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">10–15</div></td>
+          <td data-l="Type"><span class="badge pw">Priority</span></td>
+          <td data-l="Rest"><div class="rest-t">90 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Straight leg. Full ROM.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Bulgarian Split Squat</div><div class="ex-muscle">QUADS / GLUTES — STRETCH</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">10–12/leg</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">2 min</div></td>
+          <td data-l="Notes"><div class="note-t">Best quad hypertrophy movement. 0–1 RIR. DBs in hand.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Leg Curl (Seated / Lying)</div><div class="ex-muscle">HAMSTRINGS</div></td>
+          <td data-l="Sets"><div class="sets-n">4</div></td>
+          <td data-l="Reps"><div class="reps-n">10–15</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">90 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Slow eccentric. Full ROM. 0–1 RIR.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Hack Squat / Leg Press</div><div class="ex-muscle">QUADS — VOLUME</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">15–20</div></td>
+          <td data-l="Type"><span class="badge p">Hyper</span></td>
+          <td data-l="Rest"><div class="rest-t">2 min</div></td>
+          <td data-l="Notes"><div class="note-t">High rep pump. Last set to failure.</div></td>
+        </tr>
+        <tr>
+          <td data-l="Exercise"><div class="ex-name">Tibialis Raise / Toe Raise</div><div class="ex-muscle priority">TIBIALIS — MTSS SHIELD</div></td>
+          <td data-l="Sets"><div class="sets-n">3</div></td>
+          <td data-l="Reps"><div class="reps-n">20–25</div></td>
+          <td data-l="Type"><span class="badge pw">Recovery</span></td>
+          <td data-l="Rest"><div class="rest-t">60 sec</div></td>
+          <td data-l="Notes"><div class="note-t">Heels on floor, raise toes. Strengthens anterior shin. Critical for MTSS.</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PROGRESSION -->
+  <div class="section-label">// 6-Week Progression Model</div>
+  <div class="prog-grid">
+    <div class="prog-card" data-wk="1">
+      <div class="prog-phase">Week 1–2</div>
+      <div class="prog-title">ACCUMULATION</div>
+      <div class="prog-desc">Establish all baseline loads. <strong>2 RIR on all sets.</strong> Log every weight. Focus on form, full ROM, and feeling the target muscle. Don't chase weight yet.</div>
+    </div>
+    <div class="prog-card" data-wk="3">
+      <div class="prog-phase">Week 3–4</div>
+      <div class="prog-title">INTENSIFICATION</div>
+      <div class="prog-desc">Add <strong>2.5–5kg</strong> or 1–2 reps per session where achievable. Push isolations to <strong>0–1 RIR.</strong> Power movements: add weight if you hit top of rep range for all sets.</div>
+    </div>
+    <div class="prog-card" data-wk="5">
+      <div class="prog-phase">Week 5–6</div>
+      <div class="prog-title">PEAK + DELOAD</div>
+      <div class="prog-desc"><strong>Week 5:</strong> Max effort. PR attempts on squat, press, pull-up. Isolations to failure. <strong>Week 6:</strong> Same lifts, 50% sets, same weights. Full systemic recovery.</div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  const tabTypes = { mon:'push', tue:'pull', wed:'legs', thu:'push', fri:'pull', sat:'legs' };
+
+  function showDay(id) {
+    document.querySelectorAll('.day-block').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(el => {
+      el.classList.remove('active-push','active-pull','active-legs');
+    });
+    document.getElementById(id).classList.add('active');
+    const type = tabTypes[id];
+    event.target.classList.add('active-' + type);
+  }
+</script>
+
+</body>
+</html>
